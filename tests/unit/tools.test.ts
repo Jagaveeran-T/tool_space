@@ -12,11 +12,11 @@ import { categories } from '@/data/categories';
 
 describe('Tool Registry', () => {
   it('should contain every registered tool', () => {
-    expect(tools).toHaveLength(8);
+    expect(tools).toHaveLength(12);
   });
 
   it('should return active tools', () => {
-    expect(getActiveTools().length).toBe(8);
+    expect(getActiveTools().length).toBe(12);
   });
 
   it('should give every tool a unique id and slug', () => {

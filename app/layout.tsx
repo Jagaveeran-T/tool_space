@@ -149,7 +149,8 @@ export default function RootLayout({
           <Header />
           <main className="min-h-screen">{children}</main>
           <Footer />
-          {GA_ID && <ConsentBanner />}
+          {/* Always show the banner so EEA/UK/CH visitors can give consent for ads */}
+          <ConsentBanner />
         </ThemeProvider>
       </body>
     </html>

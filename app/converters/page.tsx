@@ -9,7 +9,7 @@ import { SITE_CONFIG } from '@/lib/constants';
 export const metadata: Metadata = {
   title: 'Online Converters',
   description:
-    'Explore free online converters for converting binary numbers, number systems and text into readable formats.',
+    'Free online converters for binary, octal, decimal and hexadecimal numbers, plus binary-to-text conversion, each with a step-by-step guide.',
 
   alternates: {
     canonical: '/converters',
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Online Converters',
     description:
-      'Explore free online converters for converting binary numbers, number systems and text into readable formats.',
+      'Free online converters for binary, octal, decimal and hexadecimal numbers, plus binary-to-text conversion, each with a step-by-step guide.',
     url: `${SITE_CONFIG.url}/converters`,
     siteName: SITE_CONFIG.name,
     type: 'website',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: 'summary',
     title: 'Online Converters',
     description:
-      'Explore free online converters for converting binary numbers, number systems and text into readable formats.',
+      'Free online converters for binary, octal, decimal and hexadecimal numbers, plus binary-to-text conversion, each with a step-by-step guide.',
   },
 };
 
