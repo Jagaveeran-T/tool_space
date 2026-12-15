@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import DateDifferenceCalculator from '@/components/calculators/date-difference/DateDifferenceCalculator';
 import DateDifferenceGuide from '@/components/calculators/date-difference/DateDifferenceGuide';
 import BreadcrumbStructuredData from '@/components/seo/BreadcrumbStructuredData';
+import RelatedGuides from '@/components/tools/RelatedGuides';
 import { SITE_CONFIG } from '@/lib/constants';
 
 export const metadata: Metadata = {
@@ -67,6 +68,7 @@ export default function DateDifferenceCalculatorPage() {
 
         <div className="mx-auto max-w-4xl">
           <DateDifferenceGuide />
+          <RelatedGuides toolId="date-difference-calculator" />
         </div>
       </div>
     </>

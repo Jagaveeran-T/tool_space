@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import AgeCalculator from '@/components/calculators/age-calculator/AgeCalculator';
 import BreadcrumbStructuredData from '@/components/seo/BreadcrumbStructuredData';
+import RelatedGuides from '@/components/tools/RelatedGuides';
 import { SITE_CONFIG } from '@/lib/constants';
 
 export const metadata: Metadata = {
@@ -64,6 +65,10 @@ export default function AgeCalculatorPage() {
         </div>
 
         <AgeCalculator />
+
+        <div className="mx-auto max-w-4xl">
+          <RelatedGuides toolId="age-calculator" />
+        </div>
       </div>
     </>
   );

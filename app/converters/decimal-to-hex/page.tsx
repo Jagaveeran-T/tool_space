@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import DecimalToHexGuide from '@/components/converters/number-base/DecimalToHexGuide';
 import NumberBaseConverter from '@/components/converters/number-base/NumberBaseConverter';
 import BreadcrumbStructuredData from '@/components/seo/BreadcrumbStructuredData';
+import RelatedGuides from '@/components/tools/RelatedGuides';
 import { SITE_CONFIG } from '@/lib/constants';
 
 const path = '/converters/decimal-to-hex';
@@ -95,6 +96,7 @@ export default function DecimalToHexPage() {
 
         <div className="mx-auto max-w-4xl">
           <DecimalToHexGuide />
+          <RelatedGuides toolId="decimal-to-hex" />
         </div>
       </div>
     </>

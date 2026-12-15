@@ -54,7 +54,7 @@ export const tools: Tool[] = [
   },
   {
     id: 'binary-to-ascii',
-    name: 'Binary to ASCII Converter',
+    name: 'Binary to Text Converter',
     slug: '/converters/binary-to-ascii',
     category: 'Converters',
     description:
@@ -198,7 +198,7 @@ export const tools: Tool[] = [
       'bits',
     ],
     createdAt: '2026-11-20',
-    updatedAt: '2026-11-20',
+    updatedAt: '2026-12-14',
   },
   {
     id: 'binary-to-decimal',
@@ -219,7 +219,7 @@ export const tools: Tool[] = [
       '0b',
     ],
     createdAt: '2026-11-20',
-    updatedAt: '2026-11-20',
+    updatedAt: '2026-12-14',
   },
   {
     id: 'decimal-to-octal',
@@ -240,7 +240,7 @@ export const tools: Tool[] = [
       'file permissions',
     ],
     createdAt: '2026-11-20',
-    updatedAt: '2026-11-20',
+    updatedAt: '2026-12-14',
   },
   {
     id: 'octal-to-decimal',
@@ -261,7 +261,7 @@ export const tools: Tool[] = [
       'chmod',
     ],
     createdAt: '2026-11-20',
-    updatedAt: '2026-11-20',
+    updatedAt: '2026-12-14',
   },
 ];
 

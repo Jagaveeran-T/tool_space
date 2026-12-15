@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import BreadcrumbStructuredData from '@/components/seo/BreadcrumbStructuredData';
+import RelatedGuides from '@/components/tools/RelatedGuides';
 import { SITE_CONFIG } from '@/lib/constants';
 
 import {
@@ -101,6 +102,7 @@ export default function RadixPage({ mode }: { mode: RadixMode }) {
 
         <div className="mx-auto max-w-4xl">
           <Guide />
+          <RelatedGuides toolId={mode} />
         </div>
       </div>
     </>

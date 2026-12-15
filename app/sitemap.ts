@@ -9,12 +9,12 @@ export const revalidate = false;
 
 // Update the date of a page here only when its content really changes.
 const pages: { path: string; lastModified: string }[] = [
-  { path: '/', lastModified: '2026-11-18' },
+  { path: '/', lastModified: '2026-12-14' },
   { path: '/calculators', lastModified: '2026-11-18' },
-  { path: '/converters', lastModified: '2026-11-18' },
+  { path: '/converters', lastModified: '2026-12-14' },
   { path: '/text-tools', lastModified: '2026-11-18' },
-  { path: '/tools', lastModified: '2026-11-18' },
-  { path: '/guides', lastModified: '2026-11-20' },
+  { path: '/tools', lastModified: '2026-12-14' },
+  { path: '/guides', lastModified: '2026-12-14' },
   { path: '/about', lastModified: '2026-11-18' },
   { path: '/contact', lastModified: '2026-11-07' },
   { path: '/privacy-policy', lastModified: '2026-11-18' },

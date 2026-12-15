@@ -3,6 +3,7 @@ import ToolGuide, {
   type GuideLink,
   type GuideSection,
 } from "@/components/tools/ToolGuide";
+import { numberConverterLinks } from "@/components/converters/number-base/related-links";
 
 const sections: GuideSection[] = [
   {
@@ -141,9 +142,7 @@ const faqs: GuideFaq[] = [
 ];
 
 const related: GuideLink[] = [
-  { href: "/text-tools/word-counter", label: "Word Counter" },
-  { href: "/calculators/percentage-calculator", label: "Percentage Calculator" },
-  { href: "/converters", label: "All Converters" },
+  ...numberConverterLinks("/converters/binary-to-ascii"),
   { href: "/tools", label: "All Tools" },
 ];
 

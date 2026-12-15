@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 
 import { BinaryTranslator } from "@/components/converters/binary-translator/BinaryTranslator";
 import BreadcrumbStructuredData from "@/components/seo/BreadcrumbStructuredData";
+import RelatedGuides from "@/components/tools/RelatedGuides";
 import { SITE_CONFIG } from "@/lib/constants";
 
 const pageUrl = `${SITE_CONFIG.url}/converters/binary-to-ascii`;
@@ -71,6 +72,10 @@ export default function BinaryToAsciiPage() {
 
       <div className="container-main py-10">
         <BinaryTranslator />
+
+        <div className="mx-auto max-w-5xl">
+          <RelatedGuides toolId="binary-to-ascii" />
+        </div>
       </div>
     </>
   );

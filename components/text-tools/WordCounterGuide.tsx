@@ -117,7 +117,7 @@ const faqs: GuideFaq[] = [
 ];
 
 const related: GuideLink[] = [
-  { href: '/converters/binary-to-ascii', label: 'Binary to ASCII Converter' },
+  { href: '/converters/binary-to-ascii', label: 'Binary to Text Converter' },
   { href: '/calculators/percentage-calculator', label: 'Percentage Calculator' },
   { href: '/text-tools', label: 'All Text Tools' },
   { href: '/tools', label: 'All Tools' },

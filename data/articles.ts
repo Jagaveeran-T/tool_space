@@ -198,6 +198,164 @@ export const articles: Article[] = [
       },
     ],
   },
+  {
+    slug: 'chmod-755-vs-644-file-permissions-explained',
+    title: 'chmod 755 vs 644: What the Permission Numbers Mean',
+    description:
+      'How chmod numbers work, what 755, 644, 600 and 777 allow, and why each digit is a sum of read (4), write (2) and execute (1). Includes a quick reference table.',
+    publishedAt: '2026-12-14',
+    updatedAt: '2026-12-14',
+    intro:
+      'A chmod number such as 755 or 644 looks like code, but it is simple arithmetic. Each of the three digits is an octal number that says what one group of users may do with a file. Once you know the 4-2-1 rule, you can read or write any permission in a few seconds.',
+    relatedToolIds: ['decimal-to-octal', 'octal-to-decimal'],
+    sections: [
+      {
+        heading: 'Three digits, three audiences',
+        paragraphs: [
+          'On Linux and macOS every file has three sets of permissions: one for the owner (the user), one for the group the file belongs to, and one for everyone else (others). A chmod number lists them in that order. In 755 the owner gets 7, the group gets 5 and others get 5.',
+          'Each digit is a number from 0 to 7, which is exactly what one octal digit can hold. That is why file permissions are written in octal, base 8.',
+        ],
+      },
+      {
+        heading: 'Each digit is read + write + execute',
+        paragraphs: [
+          'Read is worth 4, write is worth 2 and execute is worth 1. You add up the permissions you want to grant. Read and write is 4 + 2 = 6. Read and execute is 4 + 1 = 5. All three is 4 + 2 + 1 = 7. Because 4, 2 and 1 are the place values of three binary bits, every digit from 0 to 7 maps to exactly one combination.',
+        ],
+        table: {
+          headers: ['Digit', 'Adds up from', 'Symbolic'],
+          rows: [
+            ['0', 'nothing', '---'],
+            ['1', 'execute', '--x'],
+            ['2', 'write', '-w-'],
+            ['3', 'write + execute', '-wx'],
+            ['4', 'read', 'r--'],
+            ['5', 'read + execute', 'r-x'],
+            ['6', 'read + write', 'rw-'],
+            ['7', 'read + write + execute', 'rwx'],
+          ],
+        },
+      },
+      {
+        heading: 'The permissions you will actually use',
+        paragraphs: [
+          'A handful of values cover most real situations. The symbolic form is what ls -l prints: three characters for each audience.',
+        ],
+        table: {
+          headers: ['chmod', 'Symbolic', 'Typical use'],
+          rows: [
+            ['755', 'rwxr-xr-x', 'Programs, scripts and most directories. Everyone can run or enter, only the owner can change.'],
+            ['644', 'rw-r--r--', 'Ordinary files such as web pages and text. Everyone can read, only the owner can edit.'],
+            ['600', 'rw-------', 'Private files, such as an SSH private key. Only the owner can read or write.'],
+            ['700', 'rwx------', 'Private directories, such as ~/.ssh.'],
+            ['664', 'rw-rw-r--', 'Files that a group edits together.'],
+            ['775', 'rwxrwxr-x', 'Directories that a group shares.'],
+            ['777', 'rwxrwxrwx', 'Everyone can do everything. Almost always a mistake.'],
+          ],
+        },
+      },
+      {
+        heading: 'Why directories need the execute bit',
+        paragraphs: [
+          'For a directory the three bits mean something different. Read lets you list the names inside, write lets you create, rename and delete entries, and execute lets you enter the directory and reach the files in it. Without execute, a directory is closed even if you can read it.',
+          'This is why directories are normally 755 and not 644. A directory set to 644 cannot be entered by the group or by others, so the files inside become unreachable by name.',
+        ],
+      },
+      {
+        heading: 'Worked examples in both directions',
+        paragraphs: [
+          'Reading 640: the 6 gives the owner read and write (rw-), the 4 gives the group read only (r--) and the 0 gives others nothing (---). The result is rw-r-----.',
+          'Writing a permission: suppose the owner needs full access, the group needs to read and run, and others need nothing. That is rwx, r-x and ---, which is 7, 5 and 0, so the command is chmod 750.',
+        ],
+      },
+      {
+        heading: 'A common bug: octal written as decimal',
+        paragraphs: [
+          'The shell command chmod 755 file reads the digits as octal. Many programming languages do not. In Python 3, os.chmod(path, 755) passes the decimal number 755, and 755 in decimal is 1363 in octal. That sets the unintended permissions -wxrw--wx plus the sticky bit. The correct call is os.chmod(path, 0o755). JavaScript and several other languages have the same trap, and the 0o prefix is the fix.',
+          'If you see a permission as a plain decimal number in a log or an API, convert it back to octal before reading it. For example 493 in decimal is 755 in octal, and 420 is 644.',
+        ],
+      },
+      {
+        heading: 'Common mistakes',
+        list: [
+          'Using chmod 777 to make a permission error go away. It hides the real problem and lets any user on the system modify the file.',
+          'Running chmod -R 644 on a whole folder. Directories lose their execute bit and become inaccessible.',
+          'Forgetting that a script needs the execute bit (for example 755) before it can run directly.',
+          'Ignoring a fourth, leading digit. In a value such as 1777 the first digit holds special bits: 4 is setuid, 2 is setgid and 1 is the sticky bit, which is why /tmp is usually 1777.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'twos-complement-explained-negative-binary-numbers',
+    title: 'Two’s Complement Explained: How Computers Store Negative Numbers',
+    description:
+      'Why −1 is 11111111 in 8-bit binary, how to flip the bits and add one, the range of signed 8, 16, 32 and 64-bit integers, and what overflow looks like in practice.',
+    publishedAt: '2026-12-14',
+    updatedAt: '2026-12-14',
+    intro:
+      'On paper a negative number gets a minus sign. Computer memory has only zeros and ones and a fixed number of bits, so there is nowhere to put a minus sign. Almost every modern processor solves this with two’s complement, a scheme where subtraction and addition use the same circuit.',
+    relatedToolIds: ['decimal-to-binary', 'binary-to-decimal'],
+    sections: [
+      {
+        heading: 'The rule: flip the bits and add one',
+        paragraphs: [
+          'To write a negative number in a fixed width, start with the positive value, flip every bit (0 becomes 1 and 1 becomes 0) and then add 1. For −5 in 8 bits: 5 is 00000101, flipping gives 11111010, and adding 1 gives 11111011.',
+          'The same steps turn a negative pattern back into its positive twin. Flip 11111011 to get 00000100, add 1 to get 00000101, which is 5.',
+        ],
+      },
+      {
+        heading: 'Why it works: the top bit has a negative weight',
+        paragraphs: [
+          'In unsigned 8-bit binary the place values are 128, 64, 32, 16, 8, 4, 2 and 1. In two’s complement the leftmost place is −128 instead of +128. The other seven places stay positive.',
+          'Check it with 11111011: −128 + 64 + 32 + 16 + 8 + 0 + 2 + 1 = −128 + 123 = −5. This is also why the leftmost bit works as a sign flag: if it is 1, the value is at least 128 lower than the other bits alone would give.',
+        ],
+      },
+      {
+        heading: 'The range of each width',
+        paragraphs: [
+          'With n bits there are 2ⁿ patterns. Unsigned numbers use them for 0 up to 2ⁿ − 1. Signed numbers split them between negative and non-negative values.',
+        ],
+        table: {
+          headers: ['Bits', 'Signed range', 'Unsigned range'],
+          rows: [
+            ['8', '−128 to 127', '0 to 255'],
+            ['16', '−32,768 to 32,767', '0 to 65,535'],
+            ['32', '−2,147,483,648 to 2,147,483,647', '0 to 4,294,967,295'],
+            ['64', '−9,223,372,036,854,775,808 to 9,223,372,036,854,775,807', '0 to 18,446,744,073,709,551,615'],
+          ],
+        },
+      },
+      {
+        heading: 'The same bits can mean two things',
+        paragraphs: [
+          'The pattern 11111111 is 255 when read as unsigned and −1 when read as signed. The pattern 10000000 is 128 unsigned and −128 signed. Nothing in the bits says which reading is intended; the program or data type decides.',
+          'To convert an unsigned value to a signed one in n bits, subtract 2ⁿ if the leftmost bit is 1. For 11111011 in 8 bits, 251 − 256 = −5.',
+        ],
+      },
+      {
+        heading: 'Overflow: when the answer wraps around',
+        paragraphs: [
+          'Add 1 to the largest 8-bit signed number, 01111111 (127), and you get 10000000, which reads as −128. The value wrapped from the top of the range to the bottom. The same thing happens at every width.',
+          'A well-known real example is the year 2038 problem. Many systems store time as a signed 32-bit count of seconds since 1 January 1970. That count reaches its maximum of 2,147,483,647 at 03:14:07 UTC on 19 January 2038, and one second later it wraps to a large negative number unless the system uses 64 bits.',
+        ],
+      },
+      {
+        heading: 'One more negative than positive',
+        paragraphs: [
+          'The ranges above are lopsided: 8 bits reach −128 but only 127. The number −128 has no positive twin that fits in 8 bits, so negating it gives −128 again. This edge case is a classic source of bugs in code that takes an absolute value.',
+        ],
+      },
+      {
+        heading: 'Common mistakes',
+        list: [
+          'Forgetting the width. Two’s complement only makes sense for a fixed number of bits. −5 is 11111011 in 8 bits but 1111111111111011 in 16 bits.',
+          'Flipping the bits but forgetting to add 1. That gives a different number, called one’s complement, which is one lower in magnitude.',
+          'Treating the leftmost bit as a minus sign and keeping the rest as they are. That scheme (sign and magnitude) is not what computers use.',
+          'Mixing up signed and unsigned when comparing numbers from different sources.',
+        ],
+      },
+    ],
+  },
 ];
 
 export function getArticleBySlug(slug: string) {

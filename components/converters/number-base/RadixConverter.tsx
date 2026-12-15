@@ -11,7 +11,9 @@ import {
   twosComplement,
   type Base,
 } from '@/lib/converters/number-base/radix';
+import { buildWorking } from '@/lib/converters/number-base/steps';
 
+import RadixWorking from './RadixWorking';
 import { RADIX_MODES, type RadixMode } from './radix-modes';
 
 const inputClassName =
@@ -91,6 +93,14 @@ export default function RadixConverter({ mode }: Props) {
 
     return list;
   }, [value, config.from]);
+
+  const working = useMemo(() => {
+    if (value === null) {
+      return null;
+    }
+
+    return buildWorking(value, config.from, config.to);
+  }, [value, config.from, config.to]);
 
   // "Copied" and copy errors only apply to the result they were made for,
   // so they are derived here instead of being reset inside an effect.
@@ -273,6 +283,8 @@ export default function RadixConverter({ mode }: Props) {
           </p>
         )}
       </section>
+
+      {working && <RadixWorking working={working} />}
 
       <p className="text-center text-sm text-muted-foreground">
         Need to convert the other way?{' '}

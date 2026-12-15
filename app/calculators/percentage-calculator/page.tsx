@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import PercentageCalculator from '@/components/calculators/percentage-calculator/PercentageCalculator';
 import PercentageGuide from '@/components/calculators/percentage-calculator/PercentageGuide';
 import BreadcrumbStructuredData from '@/components/seo/BreadcrumbStructuredData';
+import RelatedGuides from '@/components/tools/RelatedGuides';
 import { SITE_CONFIG } from '@/lib/constants';
 
 export const metadata: Metadata = {
@@ -67,6 +68,7 @@ export default function PercentageCalculatorPage() {
 
         <div className="mx-auto max-w-4xl">
           <PercentageGuide />
+          <RelatedGuides toolId="percentage-calculator" />
         </div>
       </div>
     </>

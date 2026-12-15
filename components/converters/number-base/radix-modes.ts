@@ -31,9 +31,9 @@ export const RADIX_MODES: Record<RadixMode, RadixModeConfig> = {
     name: 'Decimal to Binary Converter',
     from: 10,
     to: 2,
-    pageTitle: 'Decimal to Binary Converter - Base 10 to Base 2',
+    pageTitle: 'Decimal to Binary Converter (Base 10 to 2)',
     metaDescription:
-      'Free decimal to binary converter. Turn any whole number into binary instantly, with bit count, octal, hex and two’s complement for negative numbers.',
+      'Free decimal to binary converter with step-by-step working. Example: 156 = 10011100. Handles large and negative numbers, with bit count and two’s complement.',
     intro:
       'Convert a decimal number to binary instantly. Works with very large and negative numbers, and also shows the bit count, octal, hexadecimal and two’s complement form.',
     inputLabel: 'Decimal number',
@@ -49,9 +49,9 @@ export const RADIX_MODES: Record<RadixMode, RadixModeConfig> = {
     name: 'Binary to Decimal Converter',
     from: 2,
     to: 10,
-    pageTitle: 'Binary to Decimal Converter - Base 2 to Base 10',
+    pageTitle: 'Binary to Decimal Converter (Base 2 to 10)',
     metaDescription:
-      'Free binary to decimal converter. Turn binary numbers into decimal instantly. Spaces and a 0b prefix are accepted, with octal and hex shown too.',
+      'Free binary to decimal converter with step-by-step working. Example: 11010110 = 214. Accepts spaces and a 0b prefix, and shows octal and hex too.',
     intro:
       'Convert a binary number to decimal instantly. Spaces between groups and a 0b prefix are accepted, and the result is also shown in octal and hexadecimal.',
     inputLabel: 'Binary number',
@@ -67,9 +67,9 @@ export const RADIX_MODES: Record<RadixMode, RadixModeConfig> = {
     name: 'Decimal to Octal Converter',
     from: 10,
     to: 8,
-    pageTitle: 'Decimal to Octal Converter - Base 10 to Base 8',
+    pageTitle: 'Decimal to Octal Converter (Base 10 to 8)',
     metaDescription:
-      'Free decimal to octal converter. Convert whole numbers to octal instantly, handy for Unix file permissions, with binary and hex results shown too.',
+      'Free decimal to octal converter with step-by-step working. Example: 493 = 755, a common Unix permission. Also shows the binary and hex forms.',
     intro:
       'Convert a decimal number to octal instantly. Useful for Unix file permissions such as 755 and 644, and the result is also shown in binary and hexadecimal.',
     inputLabel: 'Decimal number',
@@ -85,9 +85,9 @@ export const RADIX_MODES: Record<RadixMode, RadixModeConfig> = {
     name: 'Octal to Decimal Converter',
     from: 8,
     to: 10,
-    pageTitle: 'Octal to Decimal Converter - Base 8 to Base 10',
+    pageTitle: 'Octal to Decimal Converter (Base 8 to 10)',
     metaDescription:
-      'Free octal to decimal converter. Convert octal numbers such as 755 or 0o17 to decimal instantly, with binary and hex results and clear error messages.',
+      'Free octal to decimal converter with step-by-step working. Example: 755 = 493. Accepts a 0o prefix and explains invalid digits such as 8 and 9.',
     intro:
       'Convert an octal number to decimal instantly. An optional 0o prefix is accepted, and the result is also shown in binary and hexadecimal.',
     inputLabel: 'Octal number',

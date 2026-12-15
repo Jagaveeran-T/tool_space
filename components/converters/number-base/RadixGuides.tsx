@@ -1,19 +1,9 @@
 import ToolGuide, {
   type GuideFaq,
-  type GuideLink,
   type GuideSection,
 } from '@/components/tools/ToolGuide';
 
-const related: GuideLink[] = [
-  { href: '/converters/decimal-to-binary', label: 'Decimal to Binary Converter' },
-  { href: '/converters/binary-to-decimal', label: 'Binary to Decimal Converter' },
-  { href: '/converters/decimal-to-octal', label: 'Decimal to Octal Converter' },
-  { href: '/converters/octal-to-decimal', label: 'Octal to Decimal Converter' },
-  { href: '/converters/decimal-to-hex', label: 'Decimal to Hex Converter' },
-  { href: '/converters/hex-to-decimal', label: 'Hex to Decimal Converter' },
-  { href: '/converters/binary-to-ascii', label: 'Binary to Text Converter' },
-  { href: '/converters', label: 'All Converters' },
-];
+import { numberConverterLinks } from './related-links';
 
 const note =
   'These converters give mathematical results for whole numbers. For work where a wrong value matters, such as firmware, security or file permissions on a live server, double-check the result in your own tools.';
@@ -167,7 +157,7 @@ export function DecimalToBinaryGuide() {
       sections={decimalToBinarySections}
       faqs={decimalToBinaryFaqs}
       note={note}
-      related={related}
+      related={numberConverterLinks('/converters/decimal-to-binary')}
     />
   );
 }
@@ -297,7 +287,7 @@ export function BinaryToDecimalGuide() {
       sections={binaryToDecimalSections}
       faqs={binaryToDecimalFaqs}
       note={note}
-      related={related}
+      related={numberConverterLinks('/converters/binary-to-decimal')}
     />
   );
 }
@@ -426,7 +416,7 @@ export function DecimalToOctalGuide() {
       sections={decimalToOctalSections}
       faqs={decimalToOctalFaqs}
       note={note}
-      related={related}
+      related={numberConverterLinks('/converters/decimal-to-octal')}
     />
   );
 }
@@ -549,7 +539,7 @@ export function OctalToDecimalGuide() {
       sections={octalToDecimalSections}
       faqs={octalToDecimalFaqs}
       note={note}
-      related={related}
+      related={numberConverterLinks('/converters/octal-to-decimal')}
     />
   );
 }

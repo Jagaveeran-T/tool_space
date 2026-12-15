@@ -1,8 +1,9 @@
 import ToolGuide, {
   type GuideFaq,
-  type GuideLink,
   type GuideSection,
 } from '@/components/tools/ToolGuide';
+
+import { numberConverterLinks } from './related-links';
 
 const sections: GuideSection[] = [
   {
@@ -136,11 +137,6 @@ const faqs: GuideFaq[] = [
   },
 ];
 
-const related: GuideLink[] = [
-  { href: '/converters/decimal-to-hex', label: 'Decimal to Hex Converter' },
-  { href: '/converters/binary-to-ascii', label: 'Binary to Text Converter' },
-  { href: '/converters', label: 'All Converters' },
-];
 
 export default function HexToDecimalGuide() {
   return (
@@ -151,7 +147,7 @@ export default function HexToDecimalGuide() {
       sections={sections}
       faqs={faqs}
       note="This converter gives mathematical results for whole numbers. For work where a wrong value matters, such as firmware or security, double-check the result in your own tools."
-      related={related}
+      related={numberConverterLinks('/converters/hex-to-decimal')}
     />
   );
 }
