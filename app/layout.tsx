@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import { Geist, Geist_Mono } from 'next/font/google';
@@ -10,9 +11,11 @@ import ThemeProvider from '@/components/providers/ThemeProvider';
 import { SITE_CONFIG } from '@/lib/constants';
 import StructuredData from '@/components/seo/StructuredData';
 import ConsentBanner from '@/components/common/ConsentBanner';
+import GoogleAnalyticsPageView from '@/components/analytics/GoogleAnalyticsPageView';
 
 // Environment variables
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID?.trim();
+
 const ADSENSE_CLIENT =
   process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() ||
   'ca-pub-1257782109778947';
@@ -25,11 +28,12 @@ const CONSENT_REGIONS = [
   'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'GB', 'CH',
 ];
 
-// Google Consent Mode defaults. This must run before the AdSense and
-// Google Analytics scripts below.
+// Google Consent Mode defaults.
+// This must run before Google Analytics and AdSense scripts.
 const CONSENT_DEFAULTS = `
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+
   gtag('consent', 'default', {
     ad_storage: 'denied',
     ad_user_data: 'denied',
@@ -65,7 +69,6 @@ export const metadata: Metadata = {
   description: SITE_CONFIG.description,
   applicationName: SITE_CONFIG.name,
 
-  // Verification meta tag: <meta name="google-adsense-account" content="..." />
   other: ADSENSE_CLIENT
     ? {
         'google-adsense-account': ADSENSE_CLIENT,
@@ -106,12 +109,15 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {/* Consent Mode defaults: must come before the Google scripts */}
-        <Script id="consent-defaults" strategy="beforeInteractive">
+        {/* Google Consent Mode defaults */}
+        <Script
+          id="consent-defaults"
+          strategy="beforeInteractive"
+        >
           {CONSENT_DEFAULTS}
         </Script>
 
-        {/* Google AdSense Script */}
+        {/* Google AdSense */}
         {ADSENSE_CLIENT && (
           <Script
             id="google-adsense"
@@ -130,6 +136,7 @@ export default function RootLayout({
               src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
               strategy="afterInteractive"
             />
+
             <Script
               id="google-analytics"
               strategy="afterInteractive"
@@ -137,20 +144,33 @@ export default function RootLayout({
               {`
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
+
                 gtag('js', new Date());
-                gtag('config', '${GA_ID}');
+
+                gtag('config', '${GA_ID}', {
+                  send_page_view: false
+                });
               `}
             </Script>
+
+            {/* Track Next.js client-side page navigation */}
+            <GoogleAnalyticsPageView />
           </>
         )}
 
         <ThemeProvider>
           <StructuredData />
+
           <Header />
-          <main className="min-h-screen">{children}</main>
+
+          <main className="min-h-screen">
+            {children}
+          </main>
+
           <Footer />
-          {/* Always show the banner so EEA/UK/CH visitors can give consent for ads */}
-          <ConsentBanner />
+
+          {/* Show consent banner when Analytics is configured */}
+          {GA_ID && <ConsentBanner />}
         </ThemeProvider>
       </body>
     </html>

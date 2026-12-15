@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useSyncExternalStore } from 'react';
@@ -5,6 +6,9 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { Button } from '@/components/ui/button';
 
 const STORAGE_KEY = 'toolspace-analytics-consent';
+
+type ConsentChoice = 'granted' | 'denied' | 'unset' | 'hidden';
+
 const listeners = new Set<() => void>();
 
 declare global {
@@ -15,22 +19,21 @@ declare global {
 
 function subscribe(callback: () => void) {
   listeners.add(callback);
+
   return () => {
     listeners.delete(callback);
   };
 }
 
-// 'granted' | 'denied' | 'unset'. The server snapshot is 'hidden' so the
-// banner is never part of the server-rendered HTML (no hydration mismatch).
-function getSnapshot() {
+function getSnapshot(): ConsentChoice {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) ?? 'unset';
+    return (window.localStorage.getItem(STORAGE_KEY) as ConsentChoice) ?? 'unset';
   } catch {
     return 'hidden';
   }
 }
 
-function getServerSnapshot() {
+function getServerSnapshot(): ConsentChoice {
   return 'hidden';
 }
 
@@ -38,7 +41,7 @@ function saveChoice(choice: 'granted' | 'denied') {
   try {
     window.localStorage.setItem(STORAGE_KEY, choice);
   } catch {
-    // Storage blocked: the choice only lasts for this page view.
+    // Consent choice will only last for this page view.
   }
 
   window.gtag?.('consent', 'update', {
@@ -48,12 +51,6 @@ function saveChoice(choice: 'granted' | 'denied') {
   listeners.forEach((callback) => callback());
 }
 
-/**
- * Cookie notice for Google Analytics. Rendered by app/layout.tsx only when
- * NEXT_PUBLIC_GA_ID is set. Analytics stays denied until the visitor
- * accepts. Ad consent for the EEA, UK and Switzerland is handled by the
- * Google-certified message you enable in AdSense > Privacy & messaging.
- */
 export default function ConsentBanner() {
   const choice = useSyncExternalStore(
     subscribe,
@@ -61,10 +58,12 @@ export default function ConsentBanner() {
     getServerSnapshot,
   );
 
-  // Re-apply a saved "accept" on later visits.
+  // Reapply saved consent for returning visitors.
   useEffect(() => {
-    if (choice === 'granted') {
-      window.gtag?.('consent', 'update', { analytics_storage: 'granted' });
+    if (choice === 'granted' || choice === 'denied') {
+      window.gtag?.('consent', 'update', {
+        analytics_storage: choice,
+      });
     }
   }, [choice]);
 
@@ -76,20 +75,25 @@ export default function ConsentBanner() {
     <div
       role="dialog"
       aria-label="Cookie notice"
+      aria-describedby="cookie-notice-description"
       className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background p-4 shadow-lg"
     >
       <div className="container-main flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-muted-foreground">
+        <p
+          id="cookie-notice-description"
+          className="text-sm text-muted-foreground"
+        >
           We use cookies for anonymous traffic statistics so we can improve
-          the tools. See our{' '}
+          our tools. You can accept or decline analytics cookies.
+          See our{' '}
           <a
             href="/privacy-policy"
             className="text-primary underline underline-offset-2"
           >
             Privacy Policy
-          </a>
-          .
+          </a>.
         </p>
+
         <div className="flex gap-2">
           <Button
             variant="outline"
@@ -98,7 +102,11 @@ export default function ConsentBanner() {
           >
             Decline
           </Button>
-          <Button size="sm" onClick={() => saveChoice('granted')}>
+
+          <Button
+            size="sm"
+            onClick={() => saveChoice('granted')}
+          >
             Accept
           </Button>
         </div>
